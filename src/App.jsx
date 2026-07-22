@@ -11,26 +11,11 @@ import {
 import { HiSparkles } from 'react-icons/hi2';
 
 // Vector SVG Phenikaa Logo Component
-function PhenikaaLogo({ size = "normal", textColor = "#162a45" }) {
-  const logoScale = size === "small" ? "w-8 h-8" : size === "large" ? "w-16 h-16" : "w-12 h-12";
+function PhenikaaLogo({ size = "normal" }) {
+  const logoScale = size === "small" ? "h-10" : size === "large" ? "h-20" : "h-14";
   return (
     <div className="flex flex-col items-center justify-center">
-      <svg className={logoScale} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Crescent outer shape */}
-        <path 
-          d="M50 10 C25 10 10 30 10 55 C10 80 30 90 50 90 C70 90 85 80 88 65 C80 75 65 80 50 80 C35 80 22 70 22 55 C22 38 35 22 50 22 C60 22 70 26 76 33 C74 24 63 10 50 10 Z" 
-          fill={textColor} 
-        />
-        {/* Orange accent arc */}
-        <path 
-          d="M50 24 C58 24 65 28 70 34 C67 29 60 26 52 26 C45 26 38 29 34 34 C38 28 44 24 50 24 Z" 
-          fill="#f97316" 
-        />
-      </svg>
-      <div className="text-center font-bold tracking-wider leading-none mt-1" style={{ color: textColor }}>
-        <span className="block text-xs sm:text-sm tracking-[0.2em] font-sans font-extrabold">PHENIKAA</span>
-        <span className="block text-[8px] sm:text-[9px] tracking-[0.35em] font-sans font-semibold text-slate-500 mt-0.5">UNIVERSITY</span>
-      </div>
+      <img src="/logo.png" alt="Phenikaa University Logo" className={`${logoScale} w-auto object-contain`} />
     </div>
   );
 }
@@ -79,8 +64,8 @@ function TraditionalCornerWatermarkRight() {
 }
 
 export default function App() {
-  // Navigation State: 'envelope-open' | 'card-detail'
-  const [viewState, setViewState] = useState('envelope-open');
+  // Navigation State: 'cover' | 'envelope-open' | 'card-detail'
+  const [viewState, setViewState] = useState('cover');
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
 
   // Live Countdown Hook targeting 26.07.2026 11:00 AM
@@ -170,7 +155,79 @@ export default function App() {
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* SCREEN 1: ENVELOPE OPENED PREVIEW (Inside Envelope & Tag)     */}
+      {/* SCREEN 1: COVER SCREEN (Closed Envelope Resting on Surface)  */}
+      {/* ------------------------------------------------------------- */}
+      {viewState === 'cover' && (
+        <div className="relative z-30 min-h-screen flex flex-col items-center justify-center px-4 py-8">
+          
+          <TraditionalCloudWatermark />
+          <TraditionalCornerWatermark />
+          <TraditionalCornerWatermarkRight />
+
+          {/* Envelope Card Container */}
+          <div 
+            onClick={() => setViewState('envelope-open')}
+            className="group relative cursor-pointer max-w-xl w-full mx-auto transition-transform duration-500 hover:scale-[1.02] mt-4 sm:mt-8"
+          >
+            {/* Outer Navy Trim Frame */}
+            <div className="p-1 rounded-[24px] bg-gradient-to-b from-[#162a45] via-[#243c68] to-[#162a45] shadow-[0_30px_70px_rgba(0,0,0,0.5)]">
+              
+              {/* Envelope Main Body */}
+              <div className="relative rounded-[22px] bg-[#f4ebd9] border border-amber-200/70 overflow-hidden min-h-[320px] sm:min-h-[380px] w-full shadow-inner">
+                
+                {/* Bottom Flap */}
+                <div className="absolute bottom-0 left-0 w-full h-[70%] z-10" style={{ filter: 'drop-shadow(0 -5px 10px rgba(0,0,0,0.08))' }}>
+                  <div className="w-full h-full bg-[#eee0cb]" style={{ clipPath: 'polygon(0 100%, 100% 100%, 50% 0)' }}></div>
+                </div>
+
+                {/* Top Flap */}
+                <div className="absolute top-0 left-0 w-full h-[65%] z-20" style={{ filter: 'drop-shadow(0 8px 12px rgba(0,0,0,0.15))' }}>
+                  <div 
+                    className="w-full h-full bg-gradient-to-b from-[#fdfbf7] to-[#f4ebd9]"
+                    style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
+                  >
+                    <div className="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-start pt-8 sm:pt-12">
+                      <PhenikaaLogo size="normal" textColor="#162a45" />
+                      <div className="mt-3 font-serif text-[#162a45] font-semibold italic text-base sm:text-lg tracking-wide">
+                        Graduation Ceremony
+                      </div>
+                      <div className="w-16 h-[1px] bg-[#162a45]/30 my-2" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Corner Accents */}
+                <div className="absolute bottom-4 left-5 z-30 pointer-events-none">
+                  <div className="w-8 h-8 border-b-2 border-l-2 border-[#162a45]/40" />
+                </div>
+                <div className="absolute bottom-4 right-5 z-30 pointer-events-none">
+                  <div className="w-8 h-8 border-b-2 border-r-2 border-[#162a45]/40" />
+                </div>
+
+              </div>
+            </div>
+
+            {/* Glossy Reflection below Envelope */}
+            <div className="w-full h-6 bg-black/30 blur-md rounded-full mt-4 mx-auto scale-90" />
+          </div>
+
+          {/* Bottom Action Pill Button */}
+          <div className="mt-8 z-40">
+            <button
+              onClick={() => setViewState('envelope-open')}
+              className="flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#162a45] hover:bg-[#0f1d33] text-white text-xs sm:text-sm font-bold tracking-widest uppercase shadow-[0_10px_25px_rgba(22,42,69,0.5)] border border-amber-400/40 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            >
+              <HiSparkles className="text-amber-400 text-sm" />
+              <span>NHẤN ĐỂ MỞ THƯ MỜI</span>
+              <HiSparkles className="text-amber-400 text-sm" />
+            </button>
+          </div>
+
+        </div>
+      )}
+
+      {/* ------------------------------------------------------------- */}
+      {/* SCREEN 2: ENVELOPE OPENED PREVIEW (Inside Envelope & Tag)     */}
       {/* ------------------------------------------------------------- */}
       {viewState === 'envelope-open' && (
         <div className="relative z-30 min-h-screen flex flex-col items-center justify-center px-4 py-8">
@@ -189,27 +246,20 @@ export default function App() {
             </div>
 
             {/* Envelope Back Interior */}
-            <div className="absolute inset-0 w-full h-full bg-[#f8f5f0] rounded-b-[24px] rounded-t-sm z-10 shadow-inner border border-amber-300/40" />
+            <div className="absolute inset-0 w-full h-full bg-[#dfceaf] rounded-b-[24px] rounded-t-sm z-10 shadow-inner border border-amber-300/40" />
 
             {/* Inside Invitation Card (Pulled out) */}
-            <div className="relative z-20 mx-auto max-w-lg w-[92%] bg-[#fdfbf7] rounded-2xl p-6 sm:p-8 sm:pb-12 shadow-[0_10px_30px_rgba(0,0,0,0.2)] border border-amber-200/80 text-center transform -translate-y-12 sm:-translate-y-16 mb-24">
+            <div className="relative z-20 mx-auto max-w-lg w-[92%] bg-[#fdfbf7] rounded-2xl p-6 sm:p-8 shadow-[0_10px_30px_rgba(0,0,0,0.2)] border border-amber-200/80 text-center transform -translate-y-12 sm:-translate-y-16 mb-24">
               
-              {/* Inner Gold Frame with corner accents */}
-              <div className="absolute inset-3 sm:inset-4 border border-[#c59b27]/40 rounded-lg pointer-events-none z-10" />
-              <div className="absolute top-4 left-4 w-3 h-3 border-t border-l border-[#c59b27] pointer-events-none z-10" />
-              <div className="absolute top-4 right-4 w-3 h-3 border-t border-r border-[#c59b27] pointer-events-none z-10" />
-              <div className="absolute bottom-4 left-4 w-3 h-3 border-b border-l border-[#c59b27] pointer-events-none z-10" />
-              <div className="absolute bottom-4 right-4 w-3 h-3 border-b border-r border-[#c59b27] pointer-events-none z-10" />
-
               {/* Right Side Vertical Hanging Navy Ribbon Tag */}
-              <div className="absolute -top-3 right-4 sm:right-6 w-12 sm:w-16 bg-[#162a45] rounded-b-lg border-x-2 border-b-2 border-[#c59b27] shadow-xl p-2 flex flex-col items-center justify-start text-amber-300 z-30 h-max pb-4">
+              <div className="absolute -top-3 right-4 sm:right-6 w-12 sm:w-14 bg-[#162a45] rounded-b-lg border-x-2 border-b-2 border-[#c59b27] shadow-xl p-2 flex flex-col items-center justify-start text-amber-300 z-30 h-max pb-4">
                 <div className="absolute inset-1 border border-amber-400/40 rounded-b-md pointer-events-none" />
                 
-                <div className="writing-mode-vertical font-script text-2xl sm:text-3xl text-amber-200 tracking-wider mt-4">
+                <div className="writing-mode-vertical font-script text-xl sm:text-2xl text-amber-200 tracking-wider mt-4">
                   Vũ Thị Thu Liên
                 </div>
 
-                <div className="writing-mode-vertical text-[8px] sm:text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-slate-300 mt-4">
+                <div className="writing-mode-vertical text-[8px] sm:text-[9px] uppercase tracking-[0.2em] font-sans font-medium text-slate-300 mt-4">
                   QUẢN TRỊ KINH DOANH
                 </div>
 
@@ -218,84 +268,86 @@ export default function App() {
                 </div>
               </div>
 
+              {/* Inner Continuous Border with Decorative Corners */}
+              <div className="absolute inset-3 sm:inset-4 border border-amber-200/50 pointer-events-none z-0" />
+              <div className="absolute top-2 sm:top-3 left-2 sm:left-3 w-3 sm:w-4 h-3 sm:h-4 border-t-2 border-l-2 border-[#c59b27] pointer-events-none z-0" />
+              <div className="absolute top-2 sm:top-3 right-2 sm:right-3 w-3 sm:w-4 h-3 sm:h-4 border-t-2 border-r-2 border-[#c59b27] pointer-events-none z-0" />
+              <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 w-3 sm:w-4 h-3 sm:h-4 border-b-2 border-l-2 border-[#c59b27] pointer-events-none z-0" />
+              <div className="absolute bottom-2 sm:bottom-3 right-2 sm:right-3 w-3 sm:w-4 h-3 sm:h-4 border-b-2 border-r-2 border-[#c59b27] pointer-events-none z-0" />
+
               {/* Main Card Content */}
-              <div className="pr-14 sm:pr-20 text-left flex flex-col justify-center min-h-[300px]">
-                {/* Phenikaa Logo (Centered in remaining space) */}
-                <div className="flex justify-center mb-4 relative z-20">
-                  <PhenikaaLogo size="small" textColor="#162a45" />
+              <div className="w-full h-full flex flex-col items-center justify-center text-center pr-12 sm:pr-16 pt-2 pb-6 relative z-10">
+                {/* Phenikaa Logo */}
+                <div className="mb-3">
+                  <PhenikaaLogo size="normal" textColor="#162a45" />
                 </div>
 
                 {/* Cursive Name Intro */}
-                <div className="font-script text-4xl sm:text-5xl text-[#c59b27] my-1 text-center relative z-20">
+                <div className="font-script text-4xl sm:text-5xl text-[#c59b27] my-1">
                   Thu Liên's
                 </div>
 
                 {/* Title */}
-                <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#162a45] uppercase tracking-widest leading-tight text-center relative z-20">
+                <h2 className="font-serif font-normal text-3xl sm:text-4xl text-[#162a45] uppercase tracking-widest mt-1 mb-0.5">
                   GRADUATION
                 </h2>
-                <p className="font-serif italic text-lg sm:text-xl text-[#162a45] font-medium text-center relative z-20">
+                <p className="font-serif italic text-lg sm:text-xl text-[#162a45] font-medium mb-3">
                   Ceremony 2026
                 </p>
 
-                {/* Top Gold Line with Diamond */}
-                <div className="flex items-center justify-center my-6 relative z-20">
-                  <div className="w-16 sm:w-20 h-[1px] bg-[#c59b27]" />
-                  <div className="w-2 h-2 rotate-45 bg-[#c59b27] mx-2" />
-                  <div className="w-16 sm:w-20 h-[1px] bg-[#c59b27]" />
+                {/* Top Divider */}
+                <div className="flex items-center gap-2 w-48 sm:w-56 my-3 opacity-80">
+                  <div className="h-[1px] w-full bg-gradient-to-r from-transparent to-[#c59b27]" />
+                  <div className="w-1.5 h-1.5 rotate-45 bg-[#c59b27] flex-shrink-0" />
+                  <div className="h-[1px] w-full bg-gradient-to-l from-transparent to-[#c59b27]" />
                 </div>
 
-                {/* Date & Location Grid */}
-                <div className="flex justify-center items-center text-center font-serif text-[#162a45] space-x-6 sm:space-x-10 relative z-20">
-                  <div className="flex flex-col items-center">
-                    <span className="text-[10px] sm:text-xs uppercase tracking-widest mb-1 text-slate-500 font-sans">ON</span>
-                    <span className="text-sm sm:text-base mb-0.5 font-medium">Sunday</span>
-                    <span className="text-sm sm:text-base font-medium">26.07.2026</span>
+                {/* Date & Location Brief Grid */}
+                <div className="flex items-center justify-center gap-6 sm:gap-10 text-slate-700 font-sans my-1">
+                  
+                  {/* Left Column (ON) */}
+                  <div className="flex flex-col items-center min-w-[80px]">
+                    <span className="text-[9px] sm:text-[10px] uppercase font-bold text-[#162a45]/70 tracking-widest mb-1">ON</span>
+                    <span className="font-serif text-sm sm:text-base text-[#162a45] mb-0.5">Sunday</span>
+                    <span className="font-serif text-xs sm:text-sm text-[#162a45]/80">26.07.2026</span>
                   </div>
-                  <div className="h-12 w-[1px] bg-[#c59b27]/60" />
-                  <div className="flex flex-col items-center">
-                    <span className="text-[10px] sm:text-xs uppercase tracking-widest mb-1 text-slate-500 font-sans">AT</span>
-                    <span className="text-sm sm:text-base mb-0.5 font-medium">Trường Kinh Tế</span>
-                    <span className="text-sm sm:text-base font-medium">11 AM - 12 PM</span>
+                  
+                  {/* Vertical Divider */}
+                  <div className="w-[1px] h-10 bg-amber-300/60" />
+                  
+                  {/* Right Column (AT) */}
+                  <div className="flex flex-col items-center min-w-[100px]">
+                    <span className="text-[9px] sm:text-[10px] uppercase font-bold text-[#162a45]/70 tracking-widest mb-1">AT</span>
+                    <span className="font-serif text-sm sm:text-base text-[#162a45] mb-0.5">Trường Kinh Tế</span>
+                    <span className="font-serif text-xs sm:text-sm text-[#162a45]/80">11 AM - 12 PM</span>
                   </div>
+
                 </div>
 
-                {/* Bottom Gold Line with Diamond */}
-                <div className="flex items-center justify-center my-6 relative z-20">
-                  <div className="w-16 sm:w-20 h-[1px] bg-[#c59b27]" />
-                  <div className="w-2 h-2 rotate-45 bg-[#c59b27] mx-2" />
-                  <div className="w-16 sm:w-20 h-[1px] bg-[#c59b27]" />
+                {/* Bottom Divider */}
+                <div className="flex items-center gap-2 w-48 sm:w-56 my-4 opacity-80">
+                  <div className="h-[1px] w-full bg-gradient-to-r from-transparent to-[#c59b27]" />
+                  <div className="w-1.5 h-1.5 rotate-45 bg-[#c59b27] flex-shrink-0" />
+                  <div className="h-[1px] w-full bg-gradient-to-l from-transparent to-[#c59b27]" />
                 </div>
+                
               </div>
             </div>
 
-            {/* Front Envelope Flaps Overlay (Side and Bottom) */}
-            <div className="absolute inset-0 z-30 pointer-events-none overflow-hidden rounded-b-[24px]">
-               {/* Left Flap */}
-               <div className="absolute top-1/2 left-0 w-[80%] aspect-square bg-[#fdfbf7] transform -translate-y-1/2 -translate-x-[60%] rotate-45 shadow-[4px_-4px_10px_rgba(0,0,0,0.1)]">
-                  {/* Inner Navy Border */}
-                  <div className="absolute inset-0 m-3 sm:m-4 border-t-[6px] border-r-[6px] border-[#162a45]" />
-               </div>
-               
-               {/* Right Flap */}
-               <div className="absolute top-1/2 right-0 w-[80%] aspect-square bg-[#fdfbf7] transform -translate-y-1/2 translate-x-[60%] -rotate-45 shadow-[-4px_-4px_10px_rgba(0,0,0,0.1)]">
-                  {/* Inner Navy Border */}
-                  <div className="absolute inset-0 m-3 sm:m-4 border-t-[6px] border-l-[6px] border-[#162a45]" />
-               </div>
-               
-               {/* Bottom Flap */}
-               <div className="absolute bottom-0 left-1/2 w-[120%] sm:w-[130%] aspect-square bg-[#f4ebd9] transform -translate-x-1/2 translate-y-[70%] rotate-45 shadow-[0_-8px_20px_rgba(0,0,0,0.15)]">
-                  {/* Inner Navy Border */}
-                  <div className="absolute inset-0 m-3 sm:m-4 border-t-[6px] border-l-[6px] border-[#162a45]" />
-               </div>
-            </div>
-
-            {/* Logo and Text on the bottom pocket (Separate overlay to keep text straight) */}
-            <div className="absolute bottom-8 left-0 w-full flex flex-col items-center z-40 pointer-events-none">
-              <PhenikaaLogo size="small" textColor="#162a45" />
-              <p className="font-serif italic text-xs text-amber-800 font-semibold mt-1">
-                Graduation Ceremony
-              </p>
+            {/* Bottom Front Pocket */}
+            <div className="absolute bottom-0 left-0 w-full h-[180px] sm:h-[220px] z-30 pointer-events-none" style={{ filter: 'drop-shadow(0 -10px 15px rgba(0,0,0,0.15))' }}>
+              <div 
+                className="w-full h-full bg-gradient-to-t from-[#eee0cb] to-[#f4ebd9] rounded-b-[22px]"
+                style={{ clipPath: 'polygon(0 20%, 50% 0, 100% 20%, 100% 100%, 0 100%)' }}
+              >
+                {/* Logo and Text on the pocket */}
+                <div className="absolute bottom-10 left-0 w-full flex flex-col items-center">
+                  <PhenikaaLogo size="small" textColor="#162a45" />
+                  <p className="font-serif italic text-xs text-amber-800 font-semibold mt-1">
+                    Graduation Ceremony
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Button: XEM LỜI MỜI */}
